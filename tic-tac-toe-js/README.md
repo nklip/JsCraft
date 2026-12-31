@@ -5,12 +5,11 @@ Node.js project. UI. Tic-tac-toe game.
 
 ## Dependencies
 
-`package.json` sets `overrides` for `glob` (^14.0.4) and `minimatch` (^11.0.7).
-minimatch below 11.0.1 carries a denial-of-service advisory
-([GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249)), and
-mocha 12 and c8 12, the newest releases, still require minimatch 10 through glob 13.
-glob 14 and minimatch 11 keep the API those tools call, and the test run and its
-coverage report come out the same with the override as without it. Remove the
-`overrides` block once mocha and c8 depend on minimatch 11.0.1 or later.
+Mocha 12 and c8's `test-exclude` still request glob 13 and minimatch 10.
+The `overrides` in `package.json` select patched releases of
+[glob](https://github.com/advisories/GHSA-w4g8-mp59-hhc3) and
+[minimatch](https://github.com/advisories/GHSA-p9q2-3w37-w9wr).
+Remove the overrides once both tools accept patched versions directly.
+Run `npm audit` and `npm test` to check the resulting tree and coverage report.
 
 mocha 12 needs Node.js 22.12 or later.

@@ -7,29 +7,13 @@ block content
         input(type="hidden" name="delete" value="true")
         input(type="hidden" name="gameId" value=gameId)
         input(type="submit" value="New Game")
-    div
-        form(method="get" action="/")
-            input(type="hidden" name="gameId" value=gameId)
-            input(id="hbut" type="hidden" name="button" value="")
-            table(class="center")
-                tr <!-- row -->
-                    td <!-- column --> 
-                        input(class="butt" id="1" type="image" src=pic1)
-                    td  
-                        input(class="butt" id="2" type="image" src=pic2)
-                    td
-                        input(class="butt" id="3" type="image" src=pic3)
+    form(method="get" action="/")
+        input(type="hidden" name="gameId" value=gameId)
+        table.board
+            each row, y in [[pic1, pic2, pic3], [pic4, pic5, pic6], [pic7, pic8, pic9]]
                 tr
-                    td
-                        input(class="butt" id="4" type="image" src=pic4)
-                    td
-                        input(class="butt" id="5" type="image" src=pic5)
-                    td
-                        input(class="butt" id="6" type="image" src=pic6)
-                tr
-                    td
-                        input(class="butt" id="7" type="image" src=pic7)
-                    td 
-                        input(class="butt" id="8" type="image" src=pic8)
-                    td 
-                        input(class="butt" id="9" type="image" src=pic9)
+                    each picture, x in row
+                        - const square = 3 * y + x + 1
+                        td
+                            button(type="submit" name="button" value=square)
+                                img(src=picture alt="Square " + square width="150" height="150")

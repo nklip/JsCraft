@@ -1,18 +1,47 @@
-.butt {
-    border: 0px outset white;
-    background-color: transparent;
-    height:150px;
-    width:150px;
-    cursor:pointer;
+body {
+    margin: 0;
+    color: #333;
+    font: 0.875rem/1.4286 "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
-table.center {
-    margin-left: auto;
-    margin-right: auto;
-    
+h1, h2 {
+    margin: 1.25rem 0 0.625rem;
+    font-size: 2.25rem;
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+h2 {
+    font-size: 1.875rem;
+}
+
+p {
+    margin: 0 0 0.625rem;
+}
+
+input, button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+.board {
+    margin: 0 auto;
+    border-collapse: collapse;
+}
+
+.board td {
+    padding: 0;
     border: 1px solid black;
 }
 
-.tr, td {
-    border: 1px solid black;    
+.board button {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.board img {
+    display: block;
 }

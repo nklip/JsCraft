@@ -44,6 +44,11 @@ and `npm test` runs the suite under Vitest.
 npm run server   # json-server --watch db.json --port 5555
 ```
 
+The mock server uses the stable 0.17 release, which binds to localhost by
+default. The npm override replaces its deprecated `connect-pause` dependency
+with the [compatible 1.x release](https://github.com/flesler/connect-pause/blob/main/docs/backwards-compatibility.md).
+Remove the override when upgrading to a server that no longer needs it.
+
 ### How to create a test mocking HTTP requests using testing-library
 <sub>[Back to top](#little-lemon---react-js-implementation)</sub>
 
